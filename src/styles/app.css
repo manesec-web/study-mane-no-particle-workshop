@@ -1,0 +1,429 @@
+/* ==========================================================================
+   マネの助詞工坊 — Green Theme Tokens & Layout Authority
+   All colours in the application MUST be read from CSS custom properties
+   defined here. No .vue file or .js module outside this file may contain a
+   colour literal (#hex, rgb(), rgba(), hsl(), hsla()).
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Typography & core ink */
+  --ink: #162a21;
+  --ink-soft: #446052;
+  --muted: #6f8a7c;
+
+  /* Column & surfaces */
+  --column: #f4faf6;
+  --surface: #ffffff;
+  --surface-strong: #e6f2ea;
+  --bg: #f4faf6;
+
+  /* Brand & semantic roles */
+  --accent: #1a7f4c;
+  --accent-ink: #ffffff;
+  --highlight: #0d7a6f;
+  --note: #a35c0a;
+  --error: #dc2626;
+  --error-strong: #8a2f3a;
+  --success: #15803d;
+  --link-strong: #0f766e;
+
+  /* Lines & interactive tints */
+  --line: rgba(22, 42, 33, 0.12);
+  --tint: rgba(22, 42, 33, 0.06);
+  --tint-strong: rgba(22, 42, 33, 0.15);
+  --track: rgba(22, 42, 33, 0.1);
+  --accent-tint: rgba(26, 127, 76, 0.12);
+
+  /* Inverse tooltip & toast */
+  --tooltip: #162a21;
+  --tooltip-ink: #ffffff;
+
+  /* Drawn scrollbars & overlays */
+  --thumb: rgba(22, 42, 33, 0.32);
+  --thumb-edge: rgba(255, 255, 255, 0.18);
+  --overlay: rgba(10, 28, 19, 0.45);
+  --knob: #ffffff;
+
+  /* Geometry & shadows */
+  --radius: 28px;
+  --shadow: 0 18px 40px rgba(12, 47, 30, 0.2);
+  --shadow-knob: 0 1px 4px rgba(0, 0, 0, 0.25);
+  --shadow-accent: 0 10px 24px rgba(26, 127, 76, 0.26);
+  --shadow-card: 0 12px 30px rgba(12, 47, 30, 0.08);
+  --shadow-float: 0 16px 34px rgba(12, 47, 30, 0.16);
+  --shadow-pop: 0 10px 24px rgba(12, 47, 30, 0.22);
+
+  /* Progress & desktop backdrop */
+  --progress-from: #1a7f4c;
+  --progress-to: #48b583;
+  --grain-opacity: 0.18;
+  --grain-image:
+    repeating-radial-gradient(circle at 18% 27%, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 4px),
+    repeating-radial-gradient(circle at 72% 64%, rgba(0, 0, 0, 0.04) 0 1px, transparent 1px 5px);
+  --page-background:
+    radial-gradient(1200px 700px at 15% 10%, #175c3a 0%, transparent 60%),
+    radial-gradient(900px 600px at 85% 90%, #48b583 0%, transparent 65%),
+    linear-gradient(160deg, #0c2f1e 0%, #154d32 48%, #287a56 100%);
+
+  /* Semantic callout & badge palette */
+  --tone-purple: #6d28d9;
+  --tone-purple-bg: rgba(124, 58, 237, 0.1);
+  --tone-purple-border: rgba(124, 58, 237, 0.28);
+  --tone-red: #dc2626;
+  --tone-red-bg: rgba(220, 38, 38, 0.09);
+  --tone-red-border: rgba(220, 38, 38, 0.28);
+  --tone-blue: #2563eb;
+  --tone-blue-bg: rgba(37, 99, 235, 0.09);
+  --tone-blue-border: rgba(37, 99, 235, 0.26);
+  --tone-amber: #a35c0a;
+  --tone-amber-bg: rgba(217, 119, 6, 0.11);
+  --tone-amber-border: rgba(217, 119, 6, 0.3);
+  --tone-green: #1a7f4c;
+  --tone-green-bg: rgba(26, 127, 76, 0.1);
+  --tone-green-border: rgba(26, 127, 76, 0.28);
+
+  /* Motion easings */
+  --ease-slide: cubic-bezier(0.4, 0.3, 0.5, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-turn: cubic-bezier(0.4, 0, 0.2, 1);
+
+  font-family: 'Hiragino Sans', 'Noto Sans TC', 'Noto Sans JP', sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Dark theme ----------
+   Mirrored in both `@media (prefers-color-scheme: dark)` (first-paint OS match
+   before JS runs) and `:root[data-theme='dark']` (explicit user choice). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --ink: #ecf5ef;
+    --ink-soft: #a6beb0;
+    --muted: #7c9788;
+    --column: #111c17;
+    --surface: #182720;
+    --surface-strong: #20332a;
+    --bg: #0b1410;
+    --accent: #4ad28d;
+    --accent-ink: #072013;
+    --highlight: #5eead4;
+    --note: #f0b865;
+    --error: #ff7070;
+    --error-strong: #ff9a9a;
+    --success: #4ade80;
+    --link-strong: #5eead4;
+    --line: rgba(236, 245, 239, 0.14);
+    --tint: rgba(236, 245, 239, 0.07);
+    --tint-strong: rgba(236, 245, 239, 0.16);
+    --track: rgba(236, 245, 239, 0.12);
+    --accent-tint: rgba(74, 210, 141, 0.18);
+    --tooltip: #23382e;
+    --tooltip-ink: #ecf5ef;
+    --thumb: rgba(236, 245, 239, 0.34);
+    --thumb-edge: rgba(255, 255, 255, 0.14);
+    --overlay: rgba(4, 10, 7, 0.65);
+    --knob: #ecf5ef;
+    --shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    --shadow-knob: 0 1px 4px rgba(0, 0, 0, 0.5);
+    --shadow-accent: 0 10px 24px rgba(0, 0, 0, 0.45);
+    --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.45);
+    --shadow-float: 0 16px 34px rgba(0, 0, 0, 0.5);
+    --shadow-pop: 0 10px 24px rgba(0, 0, 0, 0.55);
+    --progress-from: #4ad28d;
+    --progress-to: #5eead4;
+    --grain-opacity: 0.16;
+    --page-background:
+      radial-gradient(1200px 700px at 15% 10%, #133b27 0%, transparent 60%),
+      radial-gradient(900px 600px at 85% 90%, #1c5947 0%, transparent 65%),
+      linear-gradient(160deg, #07120c 0%, #0d2117 45%, #123025 100%);
+    --tone-purple: #c4b5fd;
+    --tone-purple-bg: rgba(196, 181, 253, 0.15);
+    --tone-purple-border: rgba(196, 181, 253, 0.32);
+    --tone-red: #fca5a5;
+    --tone-red-bg: rgba(248, 113, 113, 0.14);
+    --tone-red-border: rgba(248, 113, 113, 0.32);
+    --tone-blue: #93c5fd;
+    --tone-blue-bg: rgba(96, 165, 250, 0.15);
+    --tone-blue-border: rgba(96, 165, 250, 0.32);
+    --tone-amber: #fcd34d;
+    --tone-amber-bg: rgba(251, 191, 36, 0.15);
+    --tone-amber-border: rgba(251, 191, 36, 0.32);
+    --tone-green: #86efac;
+    --tone-green-bg: rgba(74, 222, 128, 0.14);
+    --tone-green-border: rgba(74, 222, 128, 0.32);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: #ecf5ef;
+  --ink-soft: #a6beb0;
+  --muted: #7c9788;
+  --column: #111c17;
+  --surface: #182720;
+  --surface-strong: #20332a;
+  --bg: #0b1410;
+  --accent: #4ad28d;
+  --accent-ink: #072013;
+  --highlight: #5eead4;
+  --note: #f0b865;
+  --error: #ff7070;
+  --error-strong: #ff9a9a;
+  --success: #4ade80;
+  --link-strong: #5eead4;
+  --line: rgba(236, 245, 239, 0.14);
+  --tint: rgba(236, 245, 239, 0.07);
+  --tint-strong: rgba(236, 245, 239, 0.16);
+  --track: rgba(236, 245, 239, 0.12);
+  --accent-tint: rgba(74, 210, 141, 0.18);
+  --tooltip: #23382e;
+  --tooltip-ink: #ecf5ef;
+  --thumb: rgba(236, 245, 239, 0.34);
+  --thumb-edge: rgba(255, 255, 255, 0.14);
+  --overlay: rgba(4, 10, 7, 0.65);
+  --knob: #ecf5ef;
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --shadow-knob: 0 1px 4px rgba(0, 0, 0, 0.5);
+  --shadow-accent: 0 10px 24px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.45);
+  --shadow-float: 0 16px 34px rgba(0, 0, 0, 0.5);
+  --shadow-pop: 0 10px 24px rgba(0, 0, 0, 0.55);
+  --progress-from: #4ad28d;
+  --progress-to: #5eead4;
+  --grain-opacity: 0.16;
+  --page-background:
+    radial-gradient(1200px 700px at 15% 10%, #133b27 0%, transparent 60%),
+    radial-gradient(900px 600px at 85% 90%, #1c5947 0%, transparent 65%),
+    linear-gradient(160deg, #07120c 0%, #0d2117 45%, #123025 100%);
+  --tone-purple: #c4b5fd;
+  --tone-purple-bg: rgba(196, 181, 253, 0.15);
+  --tone-purple-border: rgba(196, 181, 253, 0.32);
+  --tone-red: #fca5a5;
+  --tone-red-bg: rgba(248, 113, 113, 0.14);
+  --tone-red-border: rgba(248, 113, 113, 0.32);
+  --tone-blue: #93c5fd;
+  --tone-blue-bg: rgba(96, 165, 250, 0.15);
+  --tone-blue-border: rgba(96, 165, 250, 0.32);
+  --tone-amber: #fcd34d;
+  --tone-amber-bg: rgba(251, 191, 36, 0.15);
+  --tone-amber-border: rgba(251, 191, 36, 0.32);
+  --tone-green: #86efac;
+  --tone-green-bg: rgba(74, 222, 128, 0.14);
+  --tone-green-border: rgba(74, 222, 128, 0.32);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  touch-action: manipulation;
+  overscroll-behavior-y: none;
+  overflow-x: clip;
+}
+
+html {
+  scrollbar-width: none;
+  overscroll-behavior: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--ink);
+  background: var(--page-background);
+  background-attachment: fixed;
+  background-size: 160% 160%;
+  animation: background-drift 30s ease-in-out infinite alternate;
+}
+
+@keyframes background-drift {
+  from {
+    background-position: 0% 0%, 100% 100%, 50% 50%;
+  }
+  to {
+    background-position: 18% 12%, 80% 84%, 50% 50%;
+  }
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: var(--grain-image);
+  mix-blend-mode: soft-light;
+}
+
+#app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
+.app-shell {
+  display: flex;
+  justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) 16px 24px;
+  overflow-x: clip;
+}
+
+.column {
+  width: min(100%, 480px);
+  min-height: calc(100vh - 40px);
+  min-height: calc(100dvh - 40px);
+  --page-gutter: 24px;
+  padding: 24px var(--page-gutter) 0;
+  border-radius: var(--radius);
+  background: var(--column);
+  box-shadow: var(--shadow);
+}
+
+/* Shared button primitives */
+.button {
+  min-height: 36px;
+  padding: 5px 16px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 140ms ease, background 140ms ease, border-color 140ms ease;
+}
+
+.button:active:not(:disabled),
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.button.primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: var(--shadow-accent);
+}
+
+.button.ghost {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+/* Shared icon button */
+.icon-button {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  text-decoration: none;
+  cursor: pointer;
+  flex: 0 0 48px;
+  transition: background 140ms ease, transform 140ms ease;
+}
+
+.icon-button:hover {
+  background: var(--tint);
+}
+
+/* Shared horizontal rule divider: own element so row tints/scales never alter it */
+.hrule {
+  display: block;
+  flex: 0 0 1px;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--line);
+}
+
+/* Shared sticky top bar */
+.bar--sticky {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--column);
+}
+
+/* Shared tag pill */
+.tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.06em;
+}
+
+/* Screen change fade */
+.screen-enter-active,
+.screen-leave-active {
+  transition: opacity 220ms ease;
+}
+
+.screen-enter-from,
+.screen-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    animation: none !important;
+  }
+
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .screen-enter-active,
+  .screen-leave-active {
+    transition-duration: 140ms !important;
+  }
+}
+
+/* Narrow widths (550px or less): full-bleed phone layout */
+@media (max-width: 550px) {
+  body {
+    background: var(--column);
+    animation: none;
+  }
+
+  body::after {
+    display: none;
+  }
+
+  .app-shell {
+    padding: 0;
+  }
+
+  .column {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    --page-gutter: 16px;
+    padding: 20px var(--page-gutter) 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
