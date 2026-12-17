@@ -245,7 +245,7 @@ watch([query, activeCategory], () => window.scrollTo({ top: 0, behavior: 'auto' 
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  padding: 2px 0 10px;
+  padding: 10px 0;
 }
 
 .learn-tab {
