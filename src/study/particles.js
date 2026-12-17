@@ -50,6 +50,7 @@ const LEVEL_TONES = {
   N4: 'blue',
   N3: 'purple',
   N2: 'red',
+  N1: 'rose',
   比較: 'amber',
 }
 

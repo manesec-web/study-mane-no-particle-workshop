@@ -16,7 +16,7 @@ describe('application commands', () => {
     const res = await bootstrap(store)
     expect(res.ok).toBe(true)
     expect(store.session.boot.done).toBe(true)
-    expect(store.session.particles.length).toBe(95)
+    expect(store.session.particles.length).toBe(163)
     expect(store.session.screen).toBe('home')
   })
 
@@ -85,7 +85,7 @@ describe('application commands', () => {
     expect(store.send('particle.open', { id: 'yori' }).ok).toBe(true)
     expect(store.send('particle.next').ok).toBe(true)
 
-    expect(store.send('particle.open', { id: 'vs-to-ni-verbs' }).ok).toBe(true)
+    expect(store.send('particle.open', { id: 'vs-kara-yori' }).ok).toBe(true)
     expect(store.send('particle.next').error.code).toBe('command-disabled')
   })
 

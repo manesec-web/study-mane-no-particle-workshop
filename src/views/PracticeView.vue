@@ -246,7 +246,7 @@ function resetStats() {
             <Sparkles class="compare-mix-icon" :size="18" aria-hidden="true" />
             <div>
               <p class="compare-mix-title">全部易混淆綜合（共 {{ meta.compareCount }} 題）</p>
-              <p class="compare-mix-desc">混合 19 個專題的實戰例句，訓練瞬間語感切換</p>
+              <p class="compare-mix-desc">混合 {{ meta.compareTopics.length }} 個專題的實戰例句，訓練瞬間語感切換</p>
             </div>
           </div>
           <div class="compare-mix-actions">

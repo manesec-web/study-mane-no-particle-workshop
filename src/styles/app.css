@@ -83,6 +83,9 @@
   --tone-green: #1a7f4c;
   --tone-green-bg: rgba(26, 127, 76, 0.1);
   --tone-green-border: rgba(26, 127, 76, 0.28);
+  --tone-rose: #be185d;
+  --tone-rose-bg: rgba(190, 24, 93, 0.09);
+  --tone-rose-border: rgba(190, 24, 93, 0.28);
 
   /* Motion easings */
   --ease-slide: cubic-bezier(0.4, 0.3, 0.5, 1);
@@ -154,6 +157,9 @@
     --tone-green: #86efac;
     --tone-green-bg: rgba(74, 222, 128, 0.14);
     --tone-green-border: rgba(74, 222, 128, 0.32);
+    --tone-rose: #f9a8d4;
+    --tone-rose-bg: rgba(244, 114, 182, 0.14);
+    --tone-rose-border: rgba(244, 114, 182, 0.32);
   }
 }
 
@@ -213,6 +219,9 @@
   --tone-green: #86efac;
   --tone-green-bg: rgba(74, 222, 128, 0.14);
   --tone-green-border: rgba(74, 222, 128, 0.32);
+  --tone-rose: #f9a8d4;
+  --tone-rose-bg: rgba(244, 114, 182, 0.14);
+  --tone-rose-border: rgba(244, 114, 182, 0.32);
 }
 
 * {

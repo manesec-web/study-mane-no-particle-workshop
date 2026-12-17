@@ -89,21 +89,21 @@ summary: 標示主語
     expect(blocks[5].lines).toHaveLength(1)
   })
 
-  it('loads all 95 real particle markdown files in order without duplicate IDs or nested delimiters', () => {
+  it('loads all 163 real particle markdown files in order without duplicate IDs or nested delimiters', () => {
     const particles = loadParticles()
-    expect(particles).toHaveLength(95)
+    expect(particles).toHaveLength(163)
     expect(particles.map((p) => p.order)).toEqual(
-      Array.from({ length: 95 }, (_, idx) => idx + 1),
+      Array.from({ length: 163 }, (_, idx) => idx + 1),
     )
 
     const ids = particles.map((p) => p.id)
-    expect(new Set(ids).size).toBe(95)
+    expect(new Set(ids).size).toBe(163)
 
     for (const legacyId of ['ga', 'wo', 'ni', 'he', 'de', 'to', 'kara', 'made', 'yori']) {
       expect(ids).toContain(legacyId)
     }
 
-    const allowedLevels = new Set(['N5', 'N4', 'N3', 'N2', '比較'])
+    const allowedLevels = new Set(['N5', 'N4', 'N3', 'N2', 'N1', '比較'])
     const categoryCounts = new Map()
     for (const entry of particles) {
       expect(entry.id.length).toBeGreaterThan(0)
@@ -119,11 +119,12 @@ summary: 標示主語
 
     expect(Object.fromEntries(categoryCounts)).toEqual({
       初級基礎助詞: 15,
-      進階副助詞與複合助詞: 20,
-      接續與並列助詞: 16,
-      終助詞與語氣助詞: 10,
-      中級文型助詞: 15,
-      易混淆助詞精講: 19,
+      進階副助詞與複合助詞: 24,
+      接續與並列助詞: 27,
+      終助詞與語氣助詞: 17,
+      中級文型助詞: 36,
+      高級與文語助詞: 21,
+      易混淆助詞精講: 23,
     })
   })
 

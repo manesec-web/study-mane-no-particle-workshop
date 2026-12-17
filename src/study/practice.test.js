@@ -15,17 +15,17 @@ describe('practice engine', () => {
   const particles = loadParticles()
   const bank = buildQuestionBank(particles)
 
-  it('extracts clean questions covering all 95 particle and compare markdown files', () => {
+  it('extracts clean questions covering all 163 particle and compare markdown files', () => {
     const covered = new Set(bank.questions.map((q) => q.particleId))
-    expect(covered.size).toBe(95)
-    expect(bank.questions.length).toBeGreaterThan(450)
+    expect(covered.size).toBe(163)
+    expect(bank.questions.length).toBeGreaterThan(700)
 
     const meta = extractPracticeMetadata(particles)
-    expect(meta.fillCount).toBeGreaterThan(350)
-    expect(meta.compareCount).toBeGreaterThan(100)
-    expect(meta.compareTopics).toHaveLength(19)
-    expect(meta.levels.map((l) => l.level)).toEqual(['N5', 'N4', 'N3', 'N2'])
-    expect(meta.categories).toHaveLength(5)
+    expect(meta.fillCount).toBeGreaterThan(580)
+    expect(meta.compareCount).toBeGreaterThan(120)
+    expect(meta.compareTopics).toHaveLength(23)
+    expect(meta.levels.map((l) => l.level)).toEqual(['N5', 'N4', 'N3', 'N2', 'N1'])
+    expect(meta.categories).toHaveLength(6)
   })
 
   it('keeps every question spoiler-free and excludes non-particle marks', () => {
@@ -103,6 +103,18 @@ describe('practice engine', () => {
     })
     expect(cmp.length).toBeGreaterThan(0)
     expect(cmp.every((q) => q.particleId === 'vs-wa-ga' && q.mode === 'compare')).toBe(true)
+
+    const n1 = selectPracticeQuestions(particles, { mode: 'fill', scope: 'N1', count: 10 })
+    expect(n1).toHaveLength(10)
+    expect(n1.every((q) => q.level === 'N1' && q.mode === 'fill')).toBe(true)
+
+    const advCat = selectPracticeQuestions(particles, {
+      mode: 'fill',
+      scope: '高級與文語助詞',
+      count: 10,
+    })
+    expect(advCat).toHaveLength(10)
+    expect(advCat.every((q) => q.category === '高級與文語助詞')).toBe(true)
 
     const sampleKeys = [n5[0].key, cmp[0].key]
     const mistakes = selectPracticeQuestions(particles, {

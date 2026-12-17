@@ -234,6 +234,13 @@ function goNext() {
   font-weight: 600;
 }
 
+.tag--rose {
+  color: var(--tone-rose);
+  background: var(--tone-rose-bg);
+  border-color: var(--tone-rose-border);
+  font-weight: 600;
+}
+
 .particle-summary {
   margin: 2px 0 0;
   font-size: 0.94rem;

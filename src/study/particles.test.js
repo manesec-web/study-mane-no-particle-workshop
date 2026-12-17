@@ -31,6 +31,7 @@ describe('particles helpers', () => {
     expect(levelTone('N4')).toBe('blue')
     expect(levelTone('N3')).toBe('purple')
     expect(levelTone('N2')).toBe('red')
+    expect(levelTone('N1')).toBe('rose')
     expect(levelTone('比較')).toBe('amber')
     expect(levelTone('')).toBe('default')
   })

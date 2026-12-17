@@ -274,6 +274,12 @@ watch(
   border-color: var(--tone-amber-border);
 }
 
+.level-pill--rose {
+  color: var(--tone-rose);
+  background: var(--tone-rose-bg);
+  border-color: var(--tone-rose-border);
+}
+
 .level-pill--default {
   color: var(--ink-soft);
   background: var(--surface-strong);

@@ -148,6 +148,9 @@ function resolveCompareChoices(particleTitle, answer) {
     if (idx !== -1) choices[idx] = 'ですけど'
   } else if (answer === 'への') {
     if (!choices.includes('への')) choices.unshift('への')
+  } else if (answer === 'ぐらい') {
+    const idx = choices.indexOf('くらい')
+    if (idx !== -1) choices[idx] = 'ぐらい'
   }
 
   if (!choices.includes(answer)) {
@@ -553,7 +556,7 @@ export function extractPracticeMetadata(particles) {
     }))
     .filter((t) => t.count > 0)
 
-  const levels = ['N5', 'N4', 'N3', 'N2']
+  const levels = ['N5', 'N4', 'N3', 'N2', 'N1']
     .map((level) => ({ level, count: levelCounts.get(level) ?? 0 }))
     .filter((l) => l.count > 0)
 
